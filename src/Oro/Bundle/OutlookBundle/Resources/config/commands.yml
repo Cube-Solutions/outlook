@@ -1,0 +1,6 @@
+services:
+    Oro\Bundle\OutlookBundle\Command\CacheClearCommand:
+        public: false
+        class: Oro\Bundle\OutlookBundle\Command\CacheClearCommand
+        tags:
+            - { name: console.command }

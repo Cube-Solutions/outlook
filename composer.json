@@ -1,0 +1,38 @@
+{
+  "name": "oro/outlook",
+  "description": "OroCRM/OroCommerce connector for Microsoft Outlook",
+  "homepage": "https://github.com/oroinc/outlook-integration.git",
+  "keywords": ["Oro", "Outlook", "OroCRM", "OroCommerce", "Integration"],
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Oro, Inc",
+      "homepage": "http://www.oroinc.com"
+    }
+  ],
+  "autoload": {
+    "psr-0": {
+      "Oro": "src/"
+    }
+  },
+  "require": {
+    "oro/crm": "3.1.*"
+  },
+  "repositories": {
+    "oro": {
+      "type": "composer",
+      "url": "https://packagist.oroinc.com"
+    },
+    "asset-packagist": {
+      "type": "composer",
+      "url": "https://asset-packagist.oroinc.com"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "extra": {
+    "branch-alias": {
+      "dev-master": "3.1-dev"
+    }
+  }
+}

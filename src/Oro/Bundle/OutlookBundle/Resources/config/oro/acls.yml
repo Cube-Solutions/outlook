@@ -1,0 +1,8 @@
+acls:
+    oro_outlook_integration:
+        label:       oro_outlook.integration.label
+        description: oro_outlook.integration.description
+        type:        action
+        group_name:  ""
+        bindings:    ~
+        category:    "application"
