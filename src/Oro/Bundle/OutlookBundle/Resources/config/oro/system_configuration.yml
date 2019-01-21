@@ -34,6 +34,7 @@ system_configuration:
                     oro_outlook.form.contacts_sync_direction.choices.orocrm_to_outlook: OroCRMToOutlook
                     oro_outlook.form.contacts_sync_direction.choices.outlook_to_orocrm: OutlookToOroCRM
                     oro_outlook.form.contacts_sync_direction.choices.both: Both
+                required: true
                 constraints:
                     - NotBlank: ~
         oro_outlook.contacts_conflict_resolution:
@@ -47,6 +48,7 @@ system_configuration:
                 choices:
                     oro_outlook.form.contacts_conflict_resolution.choices.orocrm_always_wins: OroCRMAlwaysWins
                     oro_outlook.form.contacts_conflict_resolution.choices.outlook_always_wins: OutlookAlwaysWins
+                required: true
                 constraints:
                     - NotBlank: ~
         oro_outlook.contacts_sync_interval_orocrm:
@@ -57,6 +59,7 @@ system_configuration:
             options:
                 label:          oro_outlook.form.sync_interval_orocrm
                 tooltip:        oro_outlook.form.tooltip.sync_interval_orocrm
+                required: true
                 constraints:
                     - NotBlank: ~
                     - Type:     integer
@@ -71,8 +74,10 @@ system_configuration:
             options:
                 label:          oro_outlook.form.sync_interval_outlook
                 tooltip:        oro_outlook.form.tooltip.sync_interval_outlook
+                required: true
                 constraints:
                     - NotBlank: ~
+                    - Type: integer
                     - Range:
                         min:    1
                         max:    86399 # 1 day - 1 sec
