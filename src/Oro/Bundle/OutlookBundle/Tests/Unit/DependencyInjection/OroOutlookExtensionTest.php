@@ -3,7 +3,6 @@
 namespace Oro\Bundle\OutlookBundle\Tests\Unit\DependencyInjection;
 
 use Oro\Bundle\OutlookBundle\DependencyInjection\OroOutlookExtension;
-use Symfony\Component\Config\Resource\FileResource;
 
 class OroOutlookExtensionTest extends \PHPUnit\Framework\TestCase
 {
