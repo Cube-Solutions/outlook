@@ -27,8 +27,3 @@ services:
         parent: oro.cache.abstract
         calls:
             - [ setNamespace, [ 'oro_outlook_addin' ] ]
-
-    oro_outlook.namespace_migration_provider:
-        class: 'Oro\Bundle\OutlookBundle\Cache\NamespaceMigrationProvider'
-        tags:
-            - {name: oro_installer.namespace_migration_provider, priority: 30}
