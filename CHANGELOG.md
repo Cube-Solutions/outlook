@@ -2,3 +2,8 @@ Please refer first to [UPGRADE.md](UPGRADE.md) for the most important items that
 
 The current file describes significant changes in the code that may affect the upgrade of your customizations.
 
+## 3.1.4 
+
+### Removed
+#### OutlookBundle
+* Service`oro_outlook.namespace_migration_provider` and the logic that used it were removed.
