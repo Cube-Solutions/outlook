@@ -1,5 +1,5 @@
 {
-  "name": "oro/outlook",
+  "name": "oro/outlook4",
   "description": "OroCRM/OroCommerce connector for Microsoft Outlook",
   "homepage": "https://github.com/oroinc/outlook-integration.git",
   "keywords": ["Oro", "Outlook", "OroCRM", "OroCommerce", "Integration"],
@@ -26,10 +26,5 @@
     }
   },
   "minimum-stability": "dev",
-  "prefer-stable": true,
-  "extra": {
-    "branch-alias": {
-      "dev-master": "3.1-dev"
-    }
-  }
+  "prefer-stable": true
 }
