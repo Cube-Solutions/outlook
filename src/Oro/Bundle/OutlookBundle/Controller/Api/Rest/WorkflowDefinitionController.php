@@ -5,7 +5,6 @@ namespace Oro\Bundle\OutlookBundle\Controller\Api\Rest;
 use FOS\RestBundle\Controller\Annotations\Get;
 use FOS\RestBundle\Controller\Annotations\NamePrefix;
 use FOS\RestBundle\Controller\FOSRestController;
-use FOS\RestBundle\Util\Codes;
 use Nelmio\ApiDocBundle\Annotation\ApiDoc;
 use Oro\Bundle\WorkflowBundle\Entity\WorkflowDefinition;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +36,7 @@ class WorkflowDefinitionController extends FOSRestController
     {
         $this->checkWorkflowDefinitionViewAccess($workflowDefinition);
 
-        return $this->handleView($this->view($workflowDefinition, Codes::HTTP_OK));
+        return $this->handleView($this->view($workflowDefinition, Response::HTTP_OK));
     }
 
     /**

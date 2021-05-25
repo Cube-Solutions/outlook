@@ -6,7 +6,6 @@ use FOS\RestBundle\Controller\Annotations\Get;
 use FOS\RestBundle\Controller\Annotations\NamePrefix;
 use FOS\RestBundle\Controller\Annotations\RouteResource;
 use FOS\RestBundle\Controller\FOSRestController;
-use FOS\RestBundle\Util\Codes;
 use Oro\Bundle\ConfigBundle\Exception\ItemNotFoundException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -40,11 +39,11 @@ class ConfigurationController extends FOSRestController
         try {
             $data = $manager->getData($path, $request->get('scope', 'user'));
         } catch (ItemNotFoundException $e) {
-            return $this->handleView($this->view(null, Codes::HTTP_NOT_FOUND));
+            return $this->handleView($this->view(null, Response::HTTP_NOT_FOUND));
         }
 
         return $this->handleView(
-            $this->view($data, Codes::HTTP_OK)
+            $this->view($data, Response::HTTP_OK)
         );
     }
 

@@ -1,8 +1,17 @@
-parameters:
-    oro_activity.form.handler.activity_entity.api.class: Oro\Bundle\OutlookBundle\Form\Handler\ActivityEntityApiHandler
-    oro_activity.handler.delete.activity_entity.class:   Oro\Bundle\OutlookBundle\Entity\Manager\ActivityEntityDeleteHandler
-
 services:
+    _defaults:
+        public: true
+
+    oro_activity.form.handler.activity_entity.api:
+        class: Oro\Bundle\OutlookBundle\Form\Handler\ActivityEntityApiHandler
+        public: true
+        arguments:
+            - '@oro_activity.form.activity_entity.api'
+            - '@request_stack'
+            - '@doctrine.orm.entity_manager'
+            - '@oro_activity.manager'
+            - '@security.authorization_checker'
+
     oro_outlook.data_transformer.layout:
         class: Oro\Bundle\OutlookBundle\Config\LayoutDataTransformer
         arguments:

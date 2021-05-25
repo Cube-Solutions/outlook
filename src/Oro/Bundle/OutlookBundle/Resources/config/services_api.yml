@@ -1,4 +1,6 @@
 services:
+    _defaults:
+        public: true
 
     oro_outlook.api.configuration_repository:
         class: Oro\Bundle\OutlookBundle\Api\Repository\OutlookConfigurationRepository

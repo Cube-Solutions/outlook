@@ -1,3 +1,18 @@
+Installation in OroCRM app
+==================================================
+
+    "repositories": {
+      "outlook4": {
+        "type": "vcs",
+        "url": "https://github.com/Cube-Solutions/outlook.git"
+      }
+    }
+    [...]
+    "require": {
+        "oro/outlook4": "dev-master"
+    }
+
+
 OroCRM/OroCommerce connector for Microsoft Outlook
 ==================================================
 
