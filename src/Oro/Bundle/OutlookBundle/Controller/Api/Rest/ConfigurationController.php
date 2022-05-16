@@ -2,31 +2,24 @@
 
 namespace Oro\Bundle\OutlookBundle\Controller\Api\Rest;
 
-use FOS\RestBundle\Controller\Annotations\Get;
-use FOS\RestBundle\Controller\Annotations\NamePrefix;
-use FOS\RestBundle\Controller\Annotations\RouteResource;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
+use FOS\RestBundle\View\ViewHandlerInterface;
 use Oro\Bundle\ConfigBundle\Exception\ItemNotFoundException;
+use Oro\Bundle\OutlookBundle\Manager\ConfigApiManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 /**
  * TODO: This controller should be removed with new API implementation.
- *
- * @RouteResource("configuration_outlook")
- * @NamePrefix("oro_api_")
  */
-class ConfigurationController extends FOSRestController
+class ConfigurationController extends AbstractFOSRestController
 {
     /**
      * Get all configuration data of the specified Outlook section.
      *
      * @param string $path The configuration section path. For example: outlook or outlook/layout
      *
-     * @Get("/configuration/{path}",
-     *      requirements={"path"="localization|outlook(\/[\w-]+)*"}
-     * )
      * @param Request $request
      * @return Response
      */
@@ -55,5 +48,16 @@ class ConfigurationController extends FOSRestController
             return;
         }
         throw new AccessDeniedException();
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public static function getSubscribedServices()
+    {
+        $subscribedServices = parent::getSubscribedServices();
+        $subscribedServices['oro_outlook.config_manager.api'] = ConfigApiManager::class;
+
+        return $subscribedServices;
     }
 }

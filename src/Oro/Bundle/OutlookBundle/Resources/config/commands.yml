@@ -2,5 +2,6 @@ services:
     Oro\Bundle\OutlookBundle\Command\CacheClearCommand:
         public: false
         class: Oro\Bundle\OutlookBundle\Command\CacheClearCommand
+        arguments: ['@oro_outlook.addin_manager']
         tags:
             - { name: console.command }

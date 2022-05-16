@@ -3,12 +3,18 @@
 namespace Oro\Bundle\OutlookBundle\Command;
 
 use Oro\Bundle\OutlookBundle\Manager\AddInManager;
-use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-class CacheClearCommand extends ContainerAwareCommand
+class CacheClearCommand extends Command
 {
+    public function __construct(
+        private AddInManager $addInManager
+    ) {
+        parent::__construct();
+    }
+
     /**
      * {@inheritdoc}
      */
@@ -31,8 +37,6 @@ EOF
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        /** @var AddInManager $addInManager */
-        $addInManager = $this->getContainer()->get('oro_outlook.addin_manager');
-        $addInManager->clearCache();
+        $this->addInManager->clearCache();
     }
 }

@@ -4,13 +4,13 @@ namespace Oro\Bundle\OutlookBundle\Controller;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @Route("/outlook")
  */
-class OutlookController extends Controller
+class OutlookController extends AbstractController
 {
     /**
      * @return Response

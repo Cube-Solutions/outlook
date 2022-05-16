@@ -2,12 +2,16 @@
 
 namespace Oro\Bundle\OutlookBundle\Controller\Api\Rest;
 
-use FOS\RestBundle\Controller\Annotations\NamePrefix;
 use FOS\RestBundle\Controller\Annotations\QueryParam;
 use FOS\RestBundle\Routing\ClassResourceInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
 use Nelmio\ApiDocBundle\Annotation\ApiDoc;
+use Oro\Bundle\DataAuditBundle\Model\FieldsTransformer;
 use Oro\Bundle\DataAuditBundle\Entity\Audit;
+use Oro\Bundle\EntityBundle\Tools\EntityClassNameHelper;
 use Oro\Bundle\SoapBundle\Controller\Api\Rest\RestGetController;
+use Oro\Bundle\SoapBundle\Entity\Manager\ApiEntityManager;
+use Oro\Bundle\SoapBundle\Handler\DelegateIncludeHandler;
 use Oro\Bundle\SoapBundle\Request\Parameters\Filter\EntityClassParameterFilter;
 use Oro\Bundle\SoapBundle\Request\Parameters\Filter\HttpDateTimeParameterFilter;
 use Oro\Bundle\SoapBundle\Request\Parameters\Filter\IdentifierToReferenceFilter;
@@ -17,11 +21,14 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 /**
  * This controller should be removed with new API implementation.
- *
- * @NamePrefix("oro_api_")
  */
-class AuditController extends RestGetController implements ClassResourceInterface
+class AuditController extends RestGetController
 {
+    public function __construct(
+        private ApiEntityManager $apiEntityManager
+    ) {
+    }
+
     /**
      * Get list of audit logs
      *
@@ -91,7 +98,7 @@ class AuditController extends RestGetController implements ClassResourceInterfac
      */
     public function getManager()
     {
-        return $this->get('oro_dataaudit.audit.manager.api');
+        return $this->apiEntityManager;
     }
 
     protected function checkAuditAccess()
@@ -125,5 +132,18 @@ class AuditController extends RestGetController implements ClassResourceInterfac
         $result['data'] = $this->get('oro_dataaudit.model.fields_transformer')->getCollectionData($entity->getFields());
 
         return $result;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public static function getSubscribedServices()
+    {
+        $subscribedServices = parent::getSubscribedServices();
+        $subscribedServices['oro_entity.entity_class_name_helper'] = EntityClassNameHelper::class;
+        $subscribedServices['oro_dataaudit.model.fields_transformer'] = FieldsTransformer::class;
+        $subscribedServices['oro_soap.handler.include'] = DelegateIncludeHandler::class;
+
+        return $subscribedServices;
     }
 }

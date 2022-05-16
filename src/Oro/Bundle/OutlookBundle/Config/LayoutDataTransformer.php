@@ -3,7 +3,7 @@
 namespace Oro\Bundle\OutlookBundle\Config;
 
 use Oro\Bundle\ConfigBundle\Config\DataTransformerInterface;
-use Symfony\Component\Translation\TranslatorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class LayoutDataTransformer implements DataTransformerInterface
 {

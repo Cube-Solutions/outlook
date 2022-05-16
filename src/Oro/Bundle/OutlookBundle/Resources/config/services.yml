@@ -36,3 +36,19 @@ services:
         parent: oro.cache.abstract
         calls:
             - [ setNamespace, [ 'oro_outlook_addin' ] ]
+
+    Oro\Bundle\OutlookBundle\Controller\Api\Rest\AuditController:
+        arguments: ['@oro_dataaudit.audit.manager.api']
+        calls:
+            - method: setContainer
+              arguments: [ '@service_container' ]
+
+    Oro\Bundle\OutlookBundle\Controller\Api\Rest\ConfigurationController:
+        calls:
+            - method: setContainer
+              arguments: [ '@service_container' ]
+
+    Oro\Bundle\OutlookBundle\Controller\Api\Rest\WorkflowDefinitionController:
+        calls:
+            - method: setContainer
+              arguments: [ '@service_container' ]
