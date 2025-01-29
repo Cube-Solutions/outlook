@@ -53,7 +53,7 @@ class ConfigurationController extends AbstractFOSRestController
     /**
      * {@inheritdoc}
      */
-    public static function getSubscribedServices()
+    public static function getSubscribedServices(): array
     {
         $subscribedServices = parent::getSubscribedServices();
         $subscribedServices['oro_outlook.config_manager.api'] = ConfigApiManager::class;
