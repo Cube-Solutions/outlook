@@ -137,7 +137,7 @@ class AuditController extends RestGetController
     /**
      * {@inheritdoc}
      */
-    public static function getSubscribedServices()
+    public static function getSubscribedServices(): array
     {
         $subscribedServices = parent::getSubscribedServices();
         $subscribedServices['oro_entity.entity_class_name_helper'] = EntityClassNameHelper::class;
