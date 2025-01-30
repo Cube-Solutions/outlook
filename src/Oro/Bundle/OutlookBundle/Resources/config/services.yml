@@ -33,9 +33,9 @@ services:
 
     oro_outlook.addin_cache:
         public: false
-        parent: oro.cache.abstract
-        calls:
-            - [ setNamespace, [ 'oro_outlook_addin' ] ]
+        parent: oro.data.cache
+        tags:
+            - { name: 'cache.pool', namespace: 'oro_outlook_addin' }
 
     Oro\Bundle\OutlookBundle\Controller\Api\Rest\AuditController:
         arguments: ['@oro_dataaudit.audit.manager.api']
