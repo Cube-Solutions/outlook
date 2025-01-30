@@ -2,25 +2,18 @@
 
 namespace Oro\Bundle\OutlookBundle\Controller;
 
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * @Route("/outlook")
- */
+#[\Symfony\Component\Routing\Attribute\Route(path: "/outlook")]
 class OutlookController extends AbstractController
 {
     /**
      * @return Response
-     *
-     * @Template()
-     * @Route(
-     *      "/download_addin",
-     *      name="oro_outlook_download_addin"
-     * )
      */
+    #[\Symfony\Component\Routing\Attribute\Route(path: '/download_addin', name: 'oro_outlook_download_addin')]
+    #[Template]
     public function downloadAddinAction()
     {
         return [

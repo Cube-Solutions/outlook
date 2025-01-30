@@ -1,6 +1,6 @@
 oro_outlook:
     resource:     "@OroOutlookBundle/Controller"
-    type:         annotation
+    type:         attribute
     prefix:       /
 
 oro_api_get_audits:
@@ -15,7 +15,7 @@ oro_api_get_audits:
         version: latest|v1
     options:
         priority: 10
-        
+
 oro_api_get_configuration_outlook:
     path: '/api/rest/{version}/configuration/{path}.{_format}'
     methods: [GET]
