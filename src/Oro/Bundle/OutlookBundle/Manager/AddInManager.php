@@ -3,6 +3,8 @@
 namespace Oro\Bundle\OutlookBundle\Manager;
 
 use Doctrine\Common\Cache\CacheProvider;
+use Doctrine\Common\Cache\Psr6\DoctrineProvider;
+use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Asset\Packages as AssetHelper;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Yaml\Yaml;
@@ -40,18 +42,18 @@ class AddInManager
      * @param string        $addInDir
      * @param string        $addInBaseUri
      * @param AssetHelper   $assetHelper
-     * @param CacheProvider $cache
+     * @param CacheItemPoolInterface $cache
      */
     public function __construct(
         $addInDir,
         $addInBaseUri,
         AssetHelper $assetHelper,
-        CacheProvider $cache
+        CacheItemPoolInterface $cache
     ) {
         $this->addInDir = $addInDir;
         $this->addInBaseUri = $addInBaseUri;
         $this->assetHelper = $assetHelper;
-        $this->cache = $cache;
+        $this->cache = DoctrineProvider::wrap($cache);
     }
 
     /**
